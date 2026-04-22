@@ -269,6 +269,32 @@ nav {
 }
 .video-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
 
+/* Shorts row */
+.shorts-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 48px;
+  padding-top: 40px; border-top: 1px solid var(--rule);
+}
+.short-card { display: flex; flex-direction: column; gap: 14px; }
+.short-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+}
+.short-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px; margin-bottom: 6px;
+}
+.short-tag.procedure { background: var(--blue-pale); color: var(--blue); }
+.short-tag.testimonial { background: #e6f9ee; color: #1a7a3c; }
+.short-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.short-wrap {
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+  aspect-ratio: 9/16; position: relative; background: #000;
+  width: 100%;
+}
+.short-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
 .process-block { display: flex; flex-direction: column; }
 .process-label {
   font-family: 'DM Mono', monospace; font-size: 10px;
@@ -452,6 +478,20 @@ footer {
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .reveal.in { opacity: 1; transform: translateY(0); }
 
+/* ─── INSURANCE BAR ─── */
+.hero-bottom-group { display: flex; flex-direction: column; gap: 0; }
+.insurance-bar {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-top: 16px;
+  background: rgba(0,87,255,0.05);
+  border: 1px solid rgba(0,87,255,0.15);
+  border-radius: 6px; padding: 14px 18px;
+}
+.ins-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.ins-text { display: flex; flex-direction: column; gap: 3px; }
+.ins-text strong { font-size: 13px; font-weight: 600; color: var(--ink); }
+.ins-text span { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1024px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
@@ -461,6 +501,14 @@ footer {
   .tech-item { grid-template-columns: 40px 1fr; }
   .tech-desc { display: none; }
   .video-layout { grid-template-columns: 1fr; gap: 40px; }
+  .shorts-row {
+    grid-template-columns: repeat(3, 72vw);
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 12px; gap: 16px;
+    scrollbar-width: none;
+  }
+  .shorts-row::-webkit-scrollbar { display: none; }
+  .short-wrap { scroll-snap-align: start; }
   .gfc-inner { grid-template-columns: 1fr; gap: 40px; }
   .loc-layout { grid-template-columns: 1fr; }
   .loc-map-wrap { height: 260px; }
@@ -608,15 +656,26 @@ footer {
         </div>
       </div>
 
-      <div class="cred-strip">
-        <div class="cred-item"><div class="cred-num">1</div><div class="cred-lbl">Injection. Lasting relief.</div></div>
-        <div class="cred-div"></div>
-        <div class="cred-item"><div class="cred-num">90%+</div><div class="cred-lbl">Patient happiness rate</div></div>
-        <div class="cred-div"></div>
-        <div class="cred-item"><div class="cred-num">0</div><div class="cred-lbl">Surgeries. We don't do them.</div></div>
-        <div class="cred-div"></div>
-        <div class="cred-item"><div class="cred-num">Same day</div><div class="cred-lbl">Discharge, every time</div></div>
+      <div class="hero-bottom-group">
+        <div class="cred-strip">
+          <div class="cred-item"><div class="cred-num">4.9 ★</div><div class="cred-lbl">850+ Google reviews</div></div>
+          <div class="cred-div"></div>
+          <div class="cred-item"><div class="cred-num">1</div><div class="cred-lbl">Injection. Lasting relief.</div></div>
+          <div class="cred-div"></div>
+          <div class="cred-item"><div class="cred-num">90%+</div><div class="cred-lbl">Patient happiness rate</div></div>
+          <div class="cred-div"></div>
+          <div class="cred-item"><div class="cred-num">Same day</div><div class="cred-lbl">Discharge, every time</div></div>
+        </div>
+
+        <div class="insurance-bar">
+          <span class="ins-icon">🏥</span>
+          <div class="ins-text">
+            <strong>Cashless Insurance Facility Available</strong>
+            <span>We assist eligible patients with cashless insurance processing, subject to insurer approval and policy terms.</span>
+          </div>
+        </div>
       </div>
+
     </div>
 
     <!-- FORM -->
@@ -672,7 +731,7 @@ footer {
             Also WhatsApp us now
           </a>
         </div>
-        <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="wa-alt" id="wa-link">
+        <a href="https://wa.me/917788091092?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="wa-alt" id="wa-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#4ce88a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05.053C5.495.053.164 5.384.164 11.94c0 2.098.547 4.066 1.507 5.771L.053 23.948l6.393-1.601A11.89 11.89 0 0012.05 23.83c6.556 0 11.887-5.331 11.887-11.887C23.937 5.384 18.607.053 12.05.053zm0 21.79a9.903 9.903 0 01-5.025-1.362l-.361-.214-3.737.935.987-3.643-.236-.375A9.855 9.855 0 012.147 11.94c0-5.479 4.461-9.94 9.903-9.94 5.441 0 9.903 4.461 9.903 9.94s-4.462 9.903-9.903 9.903z"/></svg>
           Or message us on WhatsApp
         </a>
@@ -804,6 +863,53 @@ footer {
         </div>
       </div>
     </div>
+
+    <!-- SHORTS ROW -->
+    <div class="shorts-row reveal">
+      <div class="short-card">
+        <div>
+          <span class="short-tag procedure">Procedure</span>
+          <div class="short-title">Live procedure — how we do it</div>
+        </div>
+        <div class="short-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/3oSd3OW5KlU"
+            title="Halcyon — Procedure Short"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="short-card">
+        <div>
+          <span class="short-tag procedure">Back Pain</span>
+          <div class="short-title">Back pain treatment in action</div>
+        </div>
+        <div class="short-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/Uv_uCz2sylo"
+            title="Halcyon — Back Pain Procedure"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="short-card">
+        <div>
+          <span class="short-tag testimonial">Patient Story</span>
+          <div class="short-title">Real patient, real results</div>
+        </div>
+        <div class="short-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/YplS_0iDXtQ"
+            title="Halcyon — Patient Testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -829,9 +935,10 @@ footer {
         <div class="why-check-item"><span class="wci-num">02</span><span class="wci-text"><strong>Ultrasound &amp; C-Arm guided</strong> — laser precision, every procedure, no guesswork</span></div>
         <div class="why-check-item"><span class="wci-num">03</span><span class="wci-text"><strong>RF Ablation, GFC, Prolotherapy, Nerve Root Blocks</strong> — advanced techniques, not basic injections</span></div>
         <div class="why-check-item"><span class="wci-num">04</span><span class="wci-text"><strong>Same Day Discharge</strong> — no hospital admission, no long recovery</span></div>
-        <div class="why-check-item"><span class="wci-num">05</span><span class="wci-text"><strong>Significantly cheaper than surgery</strong> with comparable or better outcomes</span></div>
-        <div class="why-check-item"><span class="wci-num">06</span><span class="wci-text"><strong>No side effects</strong> — drugless, regenerative, body-first therapies</span></div>
-        <div class="why-check-item"><span class="wci-num">07</span><span class="wci-text"><strong>90%+ patient happiness</strong> — a measured outcome, not a marketing number</span></div>
+        <div class="why-check-item"><span class="wci-num">05</span><span class="wci-text"><strong>Cashless insurance facility available</strong> — we assist eligible patients with processing</span></div>
+        <div class="why-check-item"><span class="wci-num">06</span><span class="wci-text"><strong>4.9 ★ on Google · 850+ reviews</strong> — rated #1 pain clinic across both Telugu states</span></div>
+        <div class="why-check-item"><span class="wci-num">07</span><span class="wci-text"><strong>No side effects</strong> — drugless, regenerative, body-first therapies</span></div>
+        <div class="why-check-item"><span class="wci-num">08</span><span class="wci-text"><strong>90%+ patient happiness</strong> — a measured outcome, not a marketing number</span></div>
       </div>
     </div>
   </div>
@@ -941,7 +1048,7 @@ footer {
     <div class="loc-layout">
       <div class="loc-map-wrap reveal" style="transition-delay:0.1s">
         <iframe
-          src="https://maps.google.com/maps?q=Halcyon+Pain+Management+Center,+KKR+Commercial+Complex,+Kukatpally,+Hyderabad&output=embed&z=17"
+          src="https://maps.google.com/maps?q=Halcyon+Pain+Management+Center+KKR+Commercial+Complex+Y+Junction+Kukatpally+Hyderabad&output=embed&z=17&hl=en"
           allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
         </iframe>
       </div>
@@ -950,7 +1057,7 @@ footer {
           <span class="loc-row-icon">📍</span>
           <div>
             <div class="loc-row-label">Address</div>
-            <div class="loc-row-val">Y Junction, 3rd Floor<br>KKR Commercial Complex<br>Moosapet Rd, Kukatpally<br>Hyderabad — 500072<br>
+            <div class="loc-row-val">3rd Floor, KKR Commercial Complex<br>Y Junction, Moosapet Rd<br>Pragathi Nagar, Kukatpally<br>Hyderabad, Telangana — 500018<br>
               <a href="https://share.google/V6ZNR03YIy1Y7uJqP" target="_blank" style="margin-top:6px; display:inline-block;">→ Get Directions</a>
             </div>
           </div>
@@ -961,7 +1068,6 @@ footer {
             <div class="loc-row-label">Phone</div>
             <div class="loc-row-val">
               <a href="tel:+917788091092">77 88 091 092</a>
-              <a href="tel:+918585072072">85 85 072 072</a>
             </div>
           </div>
         </div>
@@ -973,7 +1079,25 @@ footer {
           </div>
         </div>
         <div class="loc-row">
-          <span class="loc-row-icon">🌐</span>
+          <span class="loc-row-icon">⭐</span>
+          <div>
+            <div class="loc-row-label">Google Rating</div>
+            <div class="loc-row-val">
+              <strong style="color:var(--ink); font-size:15px;">4.9 ★★★★★</strong> &nbsp;·&nbsp; 850+ reviews<br>
+              <span style="font-size:11px; color:var(--ink-soft);">#1 Pain Clinic across both Telugu states</span>
+            </div>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-row-icon">🏥</span>
+          <div>
+            <div class="loc-row-label">Insurance</div>
+            <div class="loc-row-val">
+              <strong style="color:var(--ink);">Cashless Insurance Facility Available</strong><br>
+              <span style="font-size:12px;">We assist eligible patients with cashless insurance processing, subject to insurer approval and policy terms.</span>
+            </div>
+          </div>
+        </div>
           <div>
             <div class="loc-row-label">Online</div>
             <div class="loc-row-val">
@@ -993,7 +1117,7 @@ footer {
   </div>
   <div class="cta-band-actions">
     <a href="tel:+917788091092" class="cta-call">📞 Call 77 88 091 092</a>
-    <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="cta-wa">💬 WhatsApp Us</a>
+    <a href="https://wa.me/917788091092?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="cta-wa">💬 WhatsApp Us</a>
   </div>
 </div>
 
@@ -1011,7 +1135,7 @@ footer {
 <!-- ─── MOBILE BAR ─── -->
 <div class="mob-bar">
   <a href="tel:+917788091092" class="mb-btn mb-call">📞 Call</a>
-  <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment." target="_blank" class="mb-btn mb-wa">💬 WhatsApp</a>
+  <a href="https://wa.me/917788091092?text=Hi%2C%20I%20want%20to%20book%20an%20appointment." target="_blank" class="mb-btn mb-wa">💬 WhatsApp</a>
   <a href="#hero-form" class="mb-btn mb-book">Book →</a>
 </div>
 
