@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halcyon Pain Management — Non-Surgical Pain Clinic, Kukatpally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --ink: #0a0a0a;
+  --ink-mid: #3a3a3a;
+  --ink-soft: #888;
+  --ink-faint: #ccc;
+  --paper: #fafafa;
+  --white: #fff;
+  --blue: #0057ff;
+  --blue-dark: #0040cc;
+  --blue-pale: #e8f0ff;
+  --rule: rgba(10,10,10,0.1);
+  --form-bg: #0a0a0a;
+}
+
+body {
+  font-family: 'Geist', 'Helvetica Neue', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(250,250,250,0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 60px;
+}
+.nav-wordmark {
+  font-family: 'Instrument Serif', serif;
+  font-size: 17px; letter-spacing: -0.3px; color: var(--ink);
+  text-decoration: none;
+}
+.nav-wordmark span { color: var(--blue); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 13px; font-weight: 400; color: var(--ink-mid);
+  text-decoration: none; transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  background: var(--blue); color: #fff;
+  border: none; padding: 8px 18px; border-radius: 4px;
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-cta:hover { background: var(--blue-dark); }
+
+/* ─── HERO SPLIT ─── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  padding-top: 60px;
+}
+
+/* LEFT */
+.hero-left {
+  padding: 72px 64px 64px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 1px solid var(--rule);
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--ink-soft);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 32px; display: flex; align-items: center; gap: 10px;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 1.0; letter-spacing: -2px; color: var(--ink);
+  margin-bottom: 40px;
+}
+.hero-h1 em { font-style: italic; color: var(--blue); }
+
+/* Single injection callout */
+.injection-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--blue-pale); border: 1px solid rgba(0,87,255,0.2);
+  border-radius: 4px; padding: 10px 16px; margin-bottom: 28px;
+  max-width: fit-content;
+}
+.injection-pill-icon { font-size: 18px; }
+.injection-pill-text { font-size: 13px; font-weight: 600; color: var(--blue); line-height: 1.4; }
+.injection-pill-text span { display: block; font-weight: 400; color: var(--ink-mid); font-size: 12px; }
+
+.hero-sub {
+  font-size: 16px; font-weight: 300; line-height: 1.7;
+  color: var(--ink-mid); max-width: 460px; margin-bottom: 40px;
+}
+
+.pain-selector-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 12px;
+}
+.pain-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+}
+.pain-btn {
+  border: none; background: var(--white);
+  padding: 16px 12px; cursor: pointer;
+  font-family: 'Geist', sans-serif; font-size: 12px; font-weight: 500;
+  color: var(--ink-mid); text-align: center; line-height: 1.3;
+  border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  transition: all 0.15s; display: flex; flex-direction: column;
+  align-items: center; gap: 6px; text-decoration: none;
+}
+.pain-btn:nth-child(4), .pain-btn:nth-child(8) { border-right: none; }
+.pain-btn:nth-child(5), .pain-btn:nth-child(6),
+.pain-btn:nth-child(7), .pain-btn:nth-child(8) { border-bottom: none; }
+.pain-btn:hover { background: var(--blue-pale); color: var(--blue); }
+.pain-btn.active { background: var(--blue); color: #fff; }
+.pb-icon { font-size: 18px; display: block; }
+
+.cred-strip {
+  margin-top: 40px; padding-top: 32px;
+  border-top: 1px solid var(--rule);
+  display: flex; gap: 32px; align-items: center; flex-wrap: wrap;
+}
+.cred-item { display: flex; flex-direction: column; }
+.cred-num { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--ink); line-height: 1; }
+.cred-lbl { font-size: 11px; color: var(--ink-soft); margin-top: 3px; }
+.cred-div { width: 1px; height: 36px; background: var(--rule); }
+
+/* RIGHT FORM */
+.hero-right {
+  background: var(--form-bg);
+  padding: 48px 40px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: sticky; top: 60px; height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+.form-eyebrow {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); margin-bottom: 24px;
+}
+.form-title {
+  font-family: 'Instrument Serif', serif; font-size: 28px; color: #fff;
+  line-height: 1.2; margin-bottom: 6px; letter-spacing: -0.5px;
+}
+.form-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 32px; line-height: 1.5; }
+
+.fg { margin-bottom: 14px; }
+.fg label {
+  display: block; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 7px;
+}
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 12px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  font-family: 'Geist', sans-serif; font-size: 14px;
+  color: #fff; outline: none;
+  transition: border 0.15s, background 0.15s;
+  -webkit-appearance: none;
+}
+.fg input::placeholder { color: rgba(255,255,255,0.2); }
+.fg select option { background: #1a1a1a; color: #fff; }
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--blue); background: rgba(0,87,255,0.08);
+}
+.fg textarea { resize: none; height: 68px; }
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.form-submit {
+  width: 100%; background: var(--blue); color: #fff;
+  border: none; padding: 14px; border-radius: 4px;
+  font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; margin-top: 6px; transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { background: var(--blue-dark); }
+
+.wa-alt {
+  margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25);
+  padding: 11px; border-radius: 4px;
+  font-size: 13px; font-weight: 500; color: #4ce88a; transition: all 0.15s;
+}
+.wa-alt:hover { background: rgba(37,211,102,0.18); border-color: rgba(37,211,102,0.4); }
+.form-note { margin-top: 14px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); line-height: 1.5; }
+
+/* ─── SECTIONS ─── */
+.section { padding: 88px 48px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.si { max-width: 1080px; margin: 0 auto; }
+.s-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 16px; display: block;
+}
+.s-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(32px, 4vw, 52px); letter-spacing: -1px;
+  line-height: 1.1; color: var(--ink); margin-bottom: 16px;
+}
+.s-title em { font-style: italic; color: var(--blue); }
+.s-body { font-size: 16px; font-weight: 300; color: var(--ink-mid); line-height: 1.75; max-width: 520px; }
+
+/* ─── GFC HIGHLIGHT ─── */
+.gfc-sec { background: var(--ink); }
+.gfc-inner {
+  max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.gfc-left .s-label { color: rgba(255,255,255,0.35); }
+.gfc-left .s-title { color: #fff; }
+.gfc-left .s-title em { color: var(--blue); }
+.gfc-left .s-body { color: rgba(255,255,255,0.55); }
+.gfc-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(0,87,255,0.15); border: 1px solid rgba(0,87,255,0.35);
+  border-radius: 4px; padding: 12px 18px; margin-top: 28px;
+}
+.gfc-badge-icon { font-size: 22px; }
+.gfc-badge-text { font-size: 14px; font-weight: 600; color: #7eb3ff; line-height: 1.4; }
+.gfc-badge-text span { display: block; font-weight: 300; color: rgba(255,255,255,0.45); font-size: 12px; margin-top: 2px; }
+
+.gfc-right { display: flex; flex-direction: column; gap: 0; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+.gfc-point {
+  padding: 24px 26px; border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex; gap: 18px; align-items: flex-start; transition: background 0.15s;
+}
+.gfc-point:last-child { border-bottom: none; }
+.gfc-point:hover { background: rgba(255,255,255,0.03); }
+.gfc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--blue); flex-shrink: 0; padding-top: 3px; }
+.gfc-point-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.gfc-point-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* ─── VIDEO + PROCESS ─── */
+.video-sec { background: var(--white); }
+.video-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  margin-top: 48px; align-items: start;
+}
+.video-wrap {
+  border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+  aspect-ratio: 16/9; position: relative; background: #000;
+}
+.video-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+.process-block { display: flex; flex-direction: column; }
+.process-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 24px;
+}
+.process-steps { display: flex; flex-direction: column; }
+.process-step {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 22px 0; border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.process-step:first-child { border-top: 1px solid var(--rule); }
+.process-step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace; font-size: 12px; color: var(--blue);
+  background: var(--blue-pale); flex-shrink: 0;
+}
+.step-line {
+  width: 1px; flex: 1; background: var(--rule);
+  margin-top: 8px; min-height: 20px;
+}
+.process-step:last-child .step-line { display: none; }
+.step-icon { font-size: 20px; margin-bottom: 8px; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+/* ─── WHY ─── */
+.why-sec { background: var(--paper); }
+.why-layout { display: grid; grid-template-columns: 340px 1fr; gap: 80px; margin-top: 56px; align-items: start; }
+.why-checks { display: flex; flex-direction: column; }
+.why-check-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--rule);
+}
+.why-check-item:first-child { border-top: 1px solid var(--rule); }
+.wci-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-soft); width: 24px; flex-shrink: 0; padding-top: 2px; }
+.wci-text { font-size: 14px; line-height: 1.6; color: var(--ink-mid); }
+.wci-text strong { color: var(--ink); font-weight: 600; }
+
+.why-values { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.val-item { padding: 28px 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transition: background 0.15s; }
+.val-item:hover { background: var(--blue-pale); }
+.val-item:nth-child(3), .val-item:nth-child(6) { border-right: none; }
+.val-item:nth-child(4), .val-item:nth-child(5), .val-item:nth-child(6) { border-bottom: none; }
+.val-icon { font-size: 20px; margin-bottom: 12px; }
+.val-item h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.val-item p { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+
+/* ─── TECHNIQUES ─── */
+.tech-sec { background: var(--white); }
+.tech-list { margin-top: 48px; }
+.tech-item {
+  display: grid; grid-template-columns: 48px 1fr 1fr;
+  align-items: start; gap: 32px; padding: 28px 0;
+  border-bottom: 1px solid var(--rule); transition: padding-left 0.15s;
+}
+.tech-item:first-child { border-top: 1px solid var(--rule); }
+.tech-item:hover { padding-left: 8px; }
+.tech-n { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink-soft); padding-top: 3px; }
+.tech-name { font-size: 17px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.tech-tag {
+  display: inline-block; margin-top: 6px;
+  background: var(--blue-pale); color: var(--blue);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+}
+.tech-tag.green { background: #e6f9ee; color: #1a7a3c; }
+.tech-desc { font-size: 14px; color: var(--ink-mid); line-height: 1.65; font-weight: 300; }
+
+/* ─── DOCTORS ─── */
+.doc-sec { background: var(--paper); }
+.doc-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 48px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.doc-card {
+  padding: 40px 36px; border-right: 1px solid var(--rule);
+  transition: background 0.2s; display: flex; flex-direction: column; gap: 0;
+}
+.doc-card:last-child { border-right: none; }
+.doc-card:hover { background: var(--blue-pale); }
+
+.doc-photo-row { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 24px; }
+.doc-photo {
+  width: 88px; height: 88px; border-radius: 50%;
+  overflow: hidden; border: 2px solid var(--rule);
+  flex-shrink: 0; background: var(--paper);
+}
+.doc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.doc-photo-info { padding-bottom: 4px; }
+
+.doc-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 20px; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.3px;
+}
+.doc-role { font-size: 12px; color: var(--blue); font-weight: 500; margin-bottom: 2px; }
+.doc-quals {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--ink-soft); letter-spacing: 0.05em; line-height: 1.6;
+}
+.doc-divider { height: 1px; background: var(--rule); margin-bottom: 16px; }
+.doc-desc { font-size: 13px; color: var(--ink-mid); line-height: 1.7; font-weight: 300; }
+
+/* ─── LOCATION ─── */
+.loc-sec { background: var(--white); }
+.loc-layout { display: grid; grid-template-columns: 1fr 360px; gap: 56px; margin-top: 48px; align-items: start; }
+.loc-map-wrap { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; height: 360px; }
+.loc-map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+.loc-details { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.loc-row { padding: 20px 22px; border-bottom: 1px solid var(--rule); display: flex; gap: 16px; align-items: flex-start; transition: background 0.15s; }
+.loc-row:last-child { border-bottom: none; }
+.loc-row:hover { background: var(--blue-pale); }
+.loc-row-icon { font-size: 16px; flex-shrink: 0; padding-top: 1px; }
+.loc-row-label { font-size: 10px; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+.loc-row-val { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+.loc-row-val a { color: var(--blue); text-decoration: none; display: block; }
+.loc-row-val a:hover { text-decoration: underline; }
+
+/* ─── CTA BAND ─── */
+.cta-band {
+  background: var(--ink); padding: 72px 48px;
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+}
+.cta-band-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(28px, 3.5vw, 44px); color: #fff;
+  letter-spacing: -1px; line-height: 1.2; max-width: 560px;
+}
+.cta-band-text em { font-style: italic; color: rgba(255,255,255,0.4); }
+.cta-band-actions { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+.cta-call {
+  background: var(--blue); color: #fff; border: none;
+  padding: 14px 28px; border-radius: 4px;
+  font-family: 'Geist', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none; text-align: center; display: block;
+  transition: background 0.15s; white-space: nowrap;
+}
+.cta-call:hover { background: var(--blue-dark); }
+.cta-wa {
+  background: transparent; color: #4ce88a;
+  border: 1px solid rgba(76,232,138,0.3);
+  padding: 13px 28px; border-radius: 4px;
+  font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer; text-decoration: none; text-align: center; display: block;
+  transition: all 0.15s; white-space: nowrap;
+}
+.cta-wa:hover { border-color: rgba(76,232,138,0.6); background: rgba(76,232,138,0.06); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 36px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.f-brand { font-family: 'Instrument Serif', serif; font-size: 16px; color: rgba(255,255,255,0.5); }
+.f-brand span { color: var(--blue); }
+.f-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.f-links a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.15s; }
+.f-links a:hover { color: rgba(255,255,255,0.6); }
+.f-copy { font-size: 11px; color: rgba(255,255,255,0.2); font-family: 'DM Mono', monospace; }
+
+/* ─── MOBILE BAR ─── */
+.mob-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 16px; gap: 8px;
+}
+.mb-btn {
+  flex: 1; padding: 13px; border-radius: 4px; border: none;
+  font-family: 'Geist', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: flex;
+  align-items: center; justify-content: center; gap: 6px;
+}
+.mb-call { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+.mb-wa   { background: rgba(37,211,102,0.15); color: #4ce88a; border: 1px solid rgba(37,211,102,0.25); }
+.mb-book { background: var(--blue); color: #fff; }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 80px 28px 48px; border-right: none; border-bottom: 1px solid var(--rule); }
+  .hero-right { position: static; height: auto; padding: 40px 28px 56px; }
+  .why-layout { grid-template-columns: 1fr; gap: 40px; }
+  .tech-item { grid-template-columns: 40px 1fr; }
+  .tech-desc { display: none; }
+  .video-layout { grid-template-columns: 1fr; gap: 40px; }
+  .gfc-inner { grid-template-columns: 1fr; gap: 40px; }
+  .loc-layout { grid-template-columns: 1fr; }
+  .loc-map-wrap { height: 260px; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .section { padding: 56px 20px; }
+  .cta-band { flex-direction: column; text-align: center; padding: 56px 24px; }
+  footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  .mob-bar { display: flex; }
+  body { padding-bottom: 72px; }
+  .gfc-right { border-radius: 6px; }
+  .why-values { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  /* Nav */
+  nav { height: 52px; }
+  .nav-wordmark { font-size: 15px; }
+  .nav-cta { padding: 7px 14px; font-size: 12px; }
+
+  /* Hero */
+  .hero-left { padding: 72px 20px 40px; }
+  .hero-h1 { font-size: clamp(42px, 11vw, 56px); letter-spacing: -1.5px; }
+  .hero-sub { font-size: 15px; }
+  .injection-pill { padding: 9px 14px; }
+  .injection-pill-text { font-size: 12px; }
+
+  /* Pain grid — 4 cols stays but smaller */
+  .pain-grid { grid-template-columns: repeat(4, 1fr); }
+  .pain-btn { padding: 12px 6px; font-size: 11px; gap: 4px; }
+  .pb-icon { font-size: 16px; }
+
+  /* Cred strip */
+  .cred-strip { gap: 16px; flex-wrap: wrap; padding-top: 24px; margin-top: 28px; }
+  .cred-num { font-size: 22px; }
+  .cred-div { display: none; }
+
+  /* Form */
+  .hero-right { padding: 36px 20px 48px; }
+  .form-title { font-size: 24px; }
+  .fg-row { grid-template-columns: 1fr; gap: 0; }
+
+  /* GFC */
+  .gfc-badge { padding: 10px 14px; }
+  .gfc-badge-text { font-size: 13px; }
+
+  /* Process */
+  .process-step { gap: 14px; padding: 18px 0; }
+  .step-circle { width: 30px; height: 30px; font-size: 11px; }
+  .step-title { font-size: 14px; }
+  .step-icon { font-size: 18px; }
+
+  /* Docs */
+  .doc-grid { grid-template-columns: 1fr; }
+  .doc-card { border-right: none; border-bottom: 1px solid var(--rule); padding: 28px 20px; }
+  .doc-photo { width: 72px; height: 72px; }
+  .doc-name { font-size: 18px; }
+  .doc-photo-row { gap: 14px; }
+
+  /* Values */
+  .why-values { grid-template-columns: 1fr 1fr; }
+  .val-item:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .val-item:nth-child(even) { border-right: none; }
+  .val-item:nth-child(5), .val-item:nth-child(6) { border-bottom: none; }
+  .val-item:nth-child(3), .val-item:nth-child(4) { border-bottom: 1px solid var(--rule); }
+
+  /* Tech */
+  .tech-item { gap: 16px; padding: 20px 0; }
+
+  /* CTA band */
+  .cta-band { padding: 48px 20px; gap: 28px; }
+  .cta-band-text { font-size: clamp(24px, 7vw, 34px); }
+
+  /* Footer */
+  footer { padding: 28px 20px; }
+  .f-links { justify-content: center; }
+
+  /* Sections */
+  .section { padding: 52px 20px; }
+  .s-title { letter-spacing: -0.8px; }
+  .loc-map-wrap { height: 220px; }
+}
+
+@media (max-width: 380px) {
+  .pain-btn { padding: 10px 4px; font-size: 10px; }
+  .pb-icon { font-size: 14px; }
+  .hero-h1 { font-size: 38px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-wordmark">
+    <img src="https://halcyonpainfree.com/wp-content/uploads/2020/03/logo.halcyon.webp" alt="Halcyon Pain Management" style="height:36px; width:auto; display:block; object-fit:contain;">
+  </a>
+  <div class="nav-links">
+    <a href="#gfc">GFC Therapy</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#techniques">Treatments</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#location">Location</a>
+    <a href="tel:+917788091092">77 88 091 092</a>
+  </div>
+  <a href="#hero-form" class="nav-cta">Book Appointment →</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home" style="padding-top:0">
+  <div class="hero">
+
+    <div class="hero-left">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          Kukatpally, Hyderabad — Exclusive Pain Clinic
+        </div>
+        <h1 class="hero-h1">
+          Stop<br>living<br>with <em>pain.</em>
+        </h1>
+
+        <div class="injection-pill">
+          <span class="injection-pill-icon">💉</span>
+          <div class="injection-pill-text">
+            Pain relief with a single injection
+            <span>Non-surgical · Same-day discharge · No side effects</span>
+          </div>
+        </div>
+
+        <p class="hero-sub">
+          Halcyon is an exclusive multidisciplinary pain clinic. We treat musculoskeletal conditions, spine problems and sports injuries using minimally invasive, ultrasound-guided techniques — most patients leave the same day, pain reduced significantly after just one treatment.
+        </p>
+
+        <div class="pain-selector-label">Select your area of pain</div>
+        <div class="pain-grid">
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🦵</span>Knee</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🦴</span>Back</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🧠</span>Neck</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">💪</span>Shoulder</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🦾</span>Hip</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🦶</span>Foot</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">🤛</span>Elbow</a>
+          <a href="#hero-form" class="pain-btn"><span class="pb-icon">✋</span>Wrist</a>
+        </div>
+      </div>
+
+      <div class="cred-strip">
+        <div class="cred-item"><div class="cred-num">1</div><div class="cred-lbl">Injection. Lasting relief.</div></div>
+        <div class="cred-div"></div>
+        <div class="cred-item"><div class="cred-num">90%+</div><div class="cred-lbl">Patient happiness rate</div></div>
+        <div class="cred-div"></div>
+        <div class="cred-item"><div class="cred-num">0</div><div class="cred-lbl">Surgeries. We don't do them.</div></div>
+        <div class="cred-div"></div>
+        <div class="cred-item"><div class="cred-num">Same day</div><div class="cred-lbl">Discharge, every time</div></div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="hero-right" id="hero-form">
+      <div class="form-eyebrow">Book an Appointment</div>
+      <div class="form-title">We'll call you<br>within hours.</div>
+      <div class="form-sub">Fill in your details and our team will reach out to schedule your consultation.</div>
+      <div id="form-wrap">
+        <form id="lead-form" onsubmit="submitForm(event)">
+          <div class="fg-row">
+            <div class="fg"><label>Full Name</label><input type="text" id="fn" placeholder="Your name" required></div>
+            <div class="fg"><label>Phone</label><input type="tel" id="fp" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="fg">
+            <label>Area of Pain</label>
+            <select id="fc">
+              <option value="">Select area</option>
+              <option>Knee Pain</option>
+              <option>Back Pain</option>
+              <option>Neck Pain</option>
+              <option>Shoulder Pain</option>
+              <option>Hip Pain</option>
+              <option>Foot &amp; Ankle Pain</option>
+              <option>Elbow Pain</option>
+              <option>Wrist Pain</option>
+              <option>Multiple Areas</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>How long?</label>
+            <select id="fd">
+              <option value="">Duration of pain</option>
+              <option>Less than 1 month</option>
+              <option>1–3 months</option>
+              <option>3–6 months</option>
+              <option>More than 6 months</option>
+              <option>More than 1 year</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Brief note (optional)</label>
+            <textarea id="fm" placeholder="Previous treatments, surgeries, medications…"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-btn">Book Appointment →</button>
+        </form>
+        <div id="form-success" style="display:none; text-align:center; padding: 32px 0;">
+          <div style="font-size:36px; margin-bottom:12px;">✅</div>
+          <div style="font-family:'Instrument Serif',serif; font-size:22px; color:#fff; margin-bottom:8px;">We've got your details.</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.45); line-height:1.6; margin-bottom:24px;">Our team will call you within a few hours to confirm your appointment.</div>
+          <a href="https://wa.me/917788091092?text=Hi%2C%20I%20just%20submitted%20my%20details%20on%20the%20website%20and%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="wa-alt" style="max-width:280px; margin:0 auto;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#4ce88a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05.053C5.495.053.164 5.384.164 11.94c0 2.098.547 4.066 1.507 5.771L.053 23.948l6.393-1.601A11.89 11.89 0 0012.05 23.83c6.556 0 11.887-5.331 11.887-11.887C23.937 5.384 18.607.053 12.05.053zm0 21.79a9.903 9.903 0 01-5.025-1.362l-.361-.214-3.737.935.987-3.643-.236-.375A9.855 9.855 0 012.147 11.94c0-5.479 4.461-9.94 9.903-9.94 5.441 0 9.903 4.461 9.903 9.94s-4.462 9.903-9.903 9.903z"/></svg>
+            Also WhatsApp us now
+          </a>
+        </div>
+        <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="wa-alt" id="wa-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#4ce88a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.05.053C5.495.053.164 5.384.164 11.94c0 2.098.547 4.066 1.507 5.771L.053 23.948l6.393-1.601A11.89 11.89 0 0012.05 23.83c6.556 0 11.887-5.331 11.887-11.887C23.937 5.384 18.607.053 12.05.053zm0 21.79a9.903 9.903 0 01-5.025-1.362l-.361-.214-3.737.935.987-3.643-.236-.375A9.855 9.855 0 012.147 11.94c0-5.479 4.461-9.94 9.903-9.94 5.441 0 9.903 4.461 9.903 9.94s-4.462 9.903-9.903 9.903z"/></svg>
+          Or message us on WhatsApp
+        </a>
+      </div>
+      <div class="form-note">🔒 Your details are never shared.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GFC THERAPY ─── -->
+<section class="section gfc-sec" id="gfc" style="background:var(--ink)">
+  <div class="gfc-inner reveal">
+    <div class="gfc-left">
+      <span class="s-label">Signature Treatment</span>
+      <h2 class="s-title">GFC Therapy —<br><em>one injection,</em><br>lasting relief.</h2>
+      <p class="s-body">Growth Factor Concentrate (GFC) therapy is our most advanced regenerative treatment. Derived from your own blood, GFC delivers a highly concentrated mix of growth factors directly to the site of injury — healing tissue from within, not just masking the pain.</p>
+      <div class="gfc-badge">
+        <span class="gfc-badge-icon">💉</span>
+        <div class="gfc-badge-text">
+          Single injection protocol
+          <span>Most patients experience significant relief within 1 sitting</span>
+        </div>
+      </div>
+    </div>
+    <div class="gfc-right">
+      <div class="gfc-point">
+        <span class="gfc-num">01</span>
+        <div>
+          <div class="gfc-point-title">Pure growth factors, no fillers</div>
+          <div class="gfc-point-desc">GFC is significantly more concentrated than standard PRP — only the active healing proteins, none of the inflammatory components.</div>
+        </div>
+      </div>
+      <div class="gfc-point">
+        <span class="gfc-num">02</span>
+        <div>
+          <div class="gfc-point-title">Your own blood — zero rejection risk</div>
+          <div class="gfc-point-desc">Processed from your blood sample in-clinic, so there is no risk of allergic reaction, rejection or infection.</div>
+        </div>
+      </div>
+      <div class="gfc-point">
+        <span class="gfc-num">03</span>
+        <div>
+          <div class="gfc-point-title">Ultrasound-guided precision delivery</div>
+          <div class="gfc-point-desc">The injection is placed under live imaging at the exact site of damage — not approximate, not estimated. Exact.</div>
+        </div>
+      </div>
+      <div class="gfc-point">
+        <span class="gfc-num">04</span>
+        <div>
+          <div class="gfc-point-title">Repairs, not just relieves</div>
+          <div class="gfc-point-desc">GFC stimulates actual tissue regeneration — cartilage, tendons, ligaments — for outcomes that last far beyond standard injections.</div>
+        </div>
+      </div>
+      <div class="gfc-point">
+        <span class="gfc-num">05</span>
+        <div>
+          <div class="gfc-point-title">Same-day. Walk in. Walk out.</div>
+          <div class="gfc-point-desc">The entire procedure takes under an hour. No hospital stay, no general anaesthesia, no recovery ward.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS (VIDEO + PROCESS) ─── -->
+<section class="section video-sec" id="how-it-works">
+  <div class="si">
+    <div class="reveal">
+      <span class="s-label">See It In Action</span>
+      <h2 class="s-title">Watch how a<br><em>procedure is done.</em></h2>
+      <p class="s-body" style="margin-top:12px">A real look at what happens inside our clinic — from start to discharge in under an hour.</p>
+    </div>
+    <div class="video-layout">
+      <div class="video-wrap reveal" style="transition-delay:0.1s">
+        <iframe
+          src="https://www.youtube.com/embed/-HAbWKJ872g"
+          title="Halcyon Pain Management — Procedure Walkthrough"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="process-block reveal" style="transition-delay:0.15s">
+        <div class="process-label">How the process works</div>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-left">
+              <div class="step-circle">01</div>
+              <div class="step-line"></div>
+            </div>
+            <div>
+              <div class="step-icon">🩺</div>
+              <div class="step-title">Consultation</div>
+              <div class="step-desc">Dr. Pallavi or Dr. Kiran reviews your history, symptoms and imaging. A precise diagnosis is made before any intervention is suggested.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-step-left">
+              <div class="step-circle">02</div>
+              <div class="step-line"></div>
+            </div>
+            <div>
+              <div class="step-icon">🔬</div>
+              <div class="step-title">Ultrasound Imaging</div>
+              <div class="step-desc">Live ultrasound or C-Arm imaging maps the exact target site — nerve, tendon, joint or disc. No estimation. No guesswork.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-step-left">
+              <div class="step-circle">03</div>
+              <div class="step-line"></div>
+            </div>
+            <div>
+              <div class="step-icon">💉</div>
+              <div class="step-title">Injection Treatment</div>
+              <div class="step-desc">The guided injection — GFC, nerve block, RF ablation or prolotherapy — is administered at the precise location. Most patients feel relief during or immediately after.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-step-left">
+              <div class="step-circle">04</div>
+            </div>
+            <div>
+              <div class="step-icon">🏠</div>
+              <div class="step-title">Same-Day Discharge</div>
+              <div class="step-desc">After a short observation period, you go home. No overnight stay, no hospital admission. Most patients resume light activity the same day.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY HALCYON ─── -->
+<section class="section why-sec" id="why">
+  <div class="si">
+    <div class="reveal">
+      <span class="s-label">Why Halcyon</span>
+      <h2 class="s-title">The only clinic that<br><em>only</em> treats pain.</h2>
+      <p class="s-body" style="margin-top:16px">We don't treat anything other than pain. Every decision, every technique, every doctor here is optimised for one thing only.</p>
+    </div>
+    <div class="why-layout">
+      <div class="why-values reveal" style="transition-delay:0.1s">
+        <div class="val-item"><div class="val-icon">🎯</div><h4>Patient-Centric</h4><p>All decisions taken solely for your health &amp; well-being.</p></div>
+        <div class="val-item"><div class="val-icon">✅</div><h4>Ethical</h4><p>Only proven, certified treatments — no unnecessary procedures.</p></div>
+        <div class="val-item"><div class="val-icon">⚡</div><h4>Efficient</h4><p>Streamlined — get treated, not kept waiting.</p></div>
+        <div class="val-item"><div class="val-icon">🌟</div><h4>Quality</h4><p>No compromises in offering patients the best care.</p></div>
+        <div class="val-item"><div class="val-icon">🤝</div><h4>Compassion</h4><p>Everybody treated with empathy and respect.</p></div>
+        <div class="val-item"><div class="val-icon">💬</div><h4>Transparent</h4><p>Upfront and honest in all our dealings.</p></div>
+      </div>
+      <div class="why-checks reveal" style="transition-delay:0.15s">
+        <div class="why-check-item"><span class="wci-num">01</span><span class="wci-text"><strong>Single injection protocol</strong> — most patients see significant relief in one sitting</span></div>
+        <div class="why-check-item"><span class="wci-num">02</span><span class="wci-text"><strong>Ultrasound &amp; C-Arm guided</strong> — laser precision, every procedure, no guesswork</span></div>
+        <div class="why-check-item"><span class="wci-num">03</span><span class="wci-text"><strong>RF Ablation, GFC, Prolotherapy, Nerve Root Blocks</strong> — advanced techniques, not basic injections</span></div>
+        <div class="why-check-item"><span class="wci-num">04</span><span class="wci-text"><strong>Same Day Discharge</strong> — no hospital admission, no long recovery</span></div>
+        <div class="why-check-item"><span class="wci-num">05</span><span class="wci-text"><strong>Significantly cheaper than surgery</strong> with comparable or better outcomes</span></div>
+        <div class="why-check-item"><span class="wci-num">06</span><span class="wci-text"><strong>No side effects</strong> — drugless, regenerative, body-first therapies</span></div>
+        <div class="why-check-item"><span class="wci-num">07</span><span class="wci-text"><strong>90%+ patient happiness</strong> — a measured outcome, not a marketing number</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECHNIQUES ─── -->
+<section class="section tech-sec" id="techniques">
+  <div class="si">
+    <div class="reveal">
+      <span class="s-label">Treatments</span>
+      <h2 class="s-title">Advanced techniques.<br><em>No scalpel required.</em></h2>
+      <p class="s-body" style="margin-top:16px">Every procedure is performed under live imaging guidance. Precision is non-negotiable.</p>
+    </div>
+    <div class="tech-list">
+      <div class="tech-item reveal">
+        <span class="tech-n">01</span>
+        <div>
+          <div class="tech-name">GFC Therapy</div>
+          <div class="tech-tag green">Single Injection</div>
+        </div>
+        <div class="tech-desc">Growth Factor Concentrate — ultra-purified healing proteins from your own blood, injected precisely at the damage site. Repairs cartilage, tendons and ligaments with lasting results in one sitting.</div>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-n">02</span>
+        <div>
+          <div class="tech-name">RF Ablation</div>
+          <div class="tech-tag">Long-lasting</div>
+        </div>
+        <div class="tech-desc">Radiofrequency energy targets specific nerves to interrupt chronic pain signals from joints and spine. Relief can last months to years.</div>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-n">03</span>
+        <div>
+          <div class="tech-name">Prolotherapy</div>
+          <div class="tech-tag">Regenerative</div>
+        </div>
+        <div class="tech-desc">Natural irritant injections stimulate the body's healing response in weakened ligaments, tendons and cartilage — treating the root cause, not the symptom.</div>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-n">04</span>
+        <div>
+          <div class="tech-name">Nerve Root Blocks</div>
+          <div class="tech-tag">Spine</div>
+        </div>
+        <div class="tech-desc">Targeted injections around spinal nerve roots to relieve radiating pain from disc herniations and stenosis with speed and precision.</div>
+      </div>
+      <div class="tech-item reveal">
+        <span class="tech-n">05</span>
+        <div>
+          <div class="tech-name">Ultrasound + C-Arm Guidance</div>
+          <div class="tech-tag">Image-guided</div>
+        </div>
+        <div class="tech-desc">All procedures performed under live imaging — ultrasound for soft tissue, C-Arm fluoroscopy for spine — ensuring millimetre-level accuracy.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOCTORS ─── -->
+<section class="section doc-sec" id="doctors">
+  <div class="si">
+    <div class="reveal">
+      <span class="s-label">Our Specialists</span>
+      <h2 class="s-title">Two doctors.<br><em>One focus.</em></h2>
+      <p class="s-body" style="margin-top:16px">Both specialists trained exclusively in interventional pain management — certified by the World Institute of Pain, USA.</p>
+    </div>
+    <div class="doc-grid reveal" style="margin-top:48px; transition-delay:0.1s">
+      <div class="doc-card">
+        <div class="doc-photo-row">
+          <div class="doc-photo">
+            <img src="https://halcyonpainmanagement.in/wp-content/uploads/2023/02/dr.pallavi-1.webp" alt="Dr. Pallavi Dasyam" loading="lazy">
+          </div>
+          <div class="doc-photo-info">
+            <div class="doc-name">Dr. Pallavi Dasyam</div>
+            <div class="doc-role">Consultant — Pain Management</div>
+            <div class="doc-quals">MBBS · DA<br>CIPS — Certified Interventional Pain Sonologist<br>World Institute of Pain, USA</div>
+          </div>
+        </div>
+        <div class="doc-divider"></div>
+        <p class="doc-desc">Dr. Pallavi is one of India's few CIPS-certified pain specialists — a credential awarded by the World Institute of Pain, USA, recognising mastery in interventional pain sonology. Her evidence-based, compassionate approach ensures every patient receives a thorough diagnosis before any intervention is recommended.</p>
+      </div>
+      <div class="doc-card">
+        <div class="doc-photo-row">
+          <div class="doc-photo">
+            <img src="https://halcyonpainmanagement.in/wp-content/uploads/2023/02/dr.kiran_-1.webp" alt="Dr. PSS Kiran" loading="lazy">
+          </div>
+          <div class="doc-photo-info">
+            <div class="doc-name">Dr. PSS Kiran</div>
+            <div class="doc-role">Interventional Pain Specialist</div>
+            <div class="doc-quals">MBBS · MD (Radiology)<br>Fellowship in Pain Management</div>
+          </div>
+        </div>
+        <div class="doc-divider"></div>
+        <p class="doc-desc">Dr. Kiran's dual training in radiology and pain management gives him a unique edge — he reads imaging with radiologist-level precision and delivers interventions with the expertise of a dedicated pain specialist. His systematic approach — diagnosis first, intervention second — ensures lasting results, not temporary relief.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATION ─── -->
+<section class="section loc-sec" id="location">
+  <div class="si">
+    <div class="reveal">
+      <span class="s-label">Find Us</span>
+      <h2 class="s-title">Kukatpally,<br><em>Hyderabad.</em></h2>
+    </div>
+    <div class="loc-layout">
+      <div class="loc-map-wrap reveal" style="transition-delay:0.1s">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.4!2d78.3991!3d17.4950!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91580aef26bd%3A0x1!2sKukatpally%2C+Hyderabad!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="loc-details reveal" style="transition-delay:0.15s">
+        <div class="loc-row">
+          <span class="loc-row-icon">📍</span>
+          <div>
+            <div class="loc-row-label">Address</div>
+            <div class="loc-row-val">Y Junction, 3rd Floor<br>KKR Commercial Complex<br>Moosapet Rd, Kukatpally<br>Hyderabad — 500072</div>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-row-icon">📞</span>
+          <div>
+            <div class="loc-row-label">Phone</div>
+            <div class="loc-row-val">
+              <a href="tel:+917788091092">77 88 091 092</a>
+              <a href="tel:+918585072072">85 85 072 072</a>
+            </div>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-row-icon">🕐</span>
+          <div>
+            <div class="loc-row-label">Hours</div>
+            <div class="loc-row-val">Mon–Fri &nbsp; 7:00 AM – 11:00 PM</div>
+          </div>
+        </div>
+        <div class="loc-row">
+          <span class="loc-row-icon">🌐</span>
+          <div>
+            <div class="loc-row-label">Online</div>
+            <div class="loc-row-val">
+              <a href="https://halcyonpainmanagement.in" target="_blank">halcyonpainmanagement.in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band reveal">
+  <div class="cta-band-text">
+    Ready to stop living<br>with pain? <em>Call us today.</em>
+  </div>
+  <div class="cta-band-actions">
+    <a href="tel:+917788091092" class="cta-call">📞 Call 77 88 091 092</a>
+    <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment%20at%20Halcyon%20Pain%20Management." target="_blank" class="cta-wa">💬 WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="f-brand">
+    <img src="https://halcyonpainfree.com/wp-content/uploads/2020/03/logo.halcyon.webp" alt="Halcyon Pain Management" style="height:32px; width:auto; display:block; object-fit:contain; opacity:0.6;">
+  </div>
+  <div class="f-links">
+    <a href="https://thecollabcrew.in" target="_blank">The Collab Crew</a>
+  </div>
+  <div class="f-copy">© 2024 Halcyon Pain Management Center</div>
+</footer>
+
+<!-- ─── MOBILE BAR ─── -->
+<div class="mob-bar">
+  <a href="tel:+917788091092" class="mb-btn mb-call">📞 Call</a>
+  <a href="https://wa.me/918585072072?text=Hi%2C%20I%20want%20to%20book%20an%20appointment." target="_blank" class="mb-btn mb-wa">💬 WhatsApp</a>
+  <a href="#hero-form" class="mb-btn mb-book">Book →</a>
+</div>
+
+<script>
+document.querySelectorAll('.pain-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.pain-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const map = {
+      'Knee':'Knee Pain','Back':'Back Pain','Neck':'Neck Pain',
+      'Shoulder':'Shoulder Pain','Hip':'Hip Pain','Foot':'Foot & Ankle Pain',
+      'Elbow':'Elbow Pain','Wrist':'Wrist Pain'
+    };
+    const label = this.textContent.trim();
+    const sel = document.getElementById('fc');
+    for (let o of sel.options) { if (o.value === map[label]) { sel.value = o.value; break; } }
+  });
+});
+
+// ─── GOOGLE SHEETS (live) ────────────────────────────────────────────────
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwZnmw6hPtJOAmhhnYWS8P57-_os2E1VBuBzhovrzdc_w0HZi9UvdrIbWx7GnkWzFUD/exec';
+
+async function submitForm(e) {
+  e.preventDefault();
+
+  const name  = document.getElementById('fn').value.trim();
+  const phone = document.getElementById('fp').value.trim();
+  const cond  = document.getElementById('fc').value || 'Not specified';
+  const dur   = document.getElementById('fd').value || 'Not specified';
+  const note  = document.getElementById('fm').value.trim() || '—';
+
+  const btn = document.getElementById('form-btn');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  let sheetOk = false;
+
+  // Send to Google Sheets
+  if (SHEETS_URL !== 'PASTE_YOUR_APPS_SCRIPT_URL_HERE') {
+    try {
+      await fetch(SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, condition: cond, duration: dur, note })
+      });
+      sheetOk = true;
+    } catch (err) {
+      console.warn('Sheets error:', err);
+    }
+  }
+
+  // Show success state
+  document.getElementById('lead-form').style.display = 'none';
+  document.getElementById('wa-link').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+
+  // Also open WhatsApp silently in background so lead is double-captured
+  const txt = `Hi, I just booked an appointment via the website.\n\nName: ${name}\nPhone: ${phone}\nPain Area: ${cond}\nDuration: ${dur}\nNote: ${note}`;
+  // Small delay so success screen shows first
+  setTimeout(() => {
+    window.open('https://wa.me/917788091092?text=' + encodeURIComponent(txt), '_blank');
+  }, 1200);
+}
+
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
